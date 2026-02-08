@@ -101,36 +101,7 @@ I'd propose three architectures. I'd pick Option A.
 
 #### Option A: The Hybrid Router (Recommended)
 
-```
-                    +-------------------+
-                    |   Query Enters    |
-                    +---------+---------+
-                              |
-                    +---------v---------+
-                    |  Fast Classifier  |  (0.5ms, local regex + small model)
-                    |  "Simple or       |
-                    |   complex?"       |
-                    +---------+---------+
-                              |
-              +---------------+---------------+
-              |                               |
-    +---------v---------+           +---------v---------+
-    |  Simple (70%)     |           |  Complex (30%)    |
-    |  Elasticsearch    |           |  Vector DB        |
-    |  BM25 keyword     |           |  (Milvus/Qdrant)  |
-    |  <20ms            |           |  + Local Embeddings|
-    +---------+---------+           |  <80ms            |
-              |                     +---------+---------+
-              +---------------+---------------+
-                              |
-                    +---------v---------+
-                    |  Response Cache   |  (Redis, semantic)
-                    +---------+---------+
-                              |
-                    +---------v---------+
-                    |  LLM (if needed)  |  (gpt-4o-mini for cost)
-                    +-------------------+
-```
+![Hybrid Router Architecture](Architecture.png)
 
 **Optimizes for**: Cost + Speed
 
